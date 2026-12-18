@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#b8452f"/>
+  <ellipse cx="200.0" cy="240.0" rx="152.0" ry="18.0" fill="#000" opacity="0.08"/>
+  <path d="M140 120 h120 l-14 110 h-92 z" fill="#d93b2b"/><rect x="150" y="70" width="11" height="70" rx="4" fill="#f5c542"/><rect x="166" y="82" width="11" height="70" rx="4" fill="#f5c542"/><rect x="182" y="94" width="11" height="70" rx="4" fill="#f5c542"/><rect x="198" y="70" width="11" height="70" rx="4" fill="#f5c542"/><rect x="214" y="82" width="11" height="70" rx="4" fill="#f5c542"/><rect x="230" y="94" width="11" height="70" rx="4" fill="#f5c542"/><rect x="246" y="70" width="11" height="70" rx="4" fill="#f5c542"/>
+  <text x="200.0" y="282" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.9">Kentang Goreng</text>
+</svg>

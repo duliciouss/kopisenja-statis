@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#e07a3f"/>
+  <ellipse cx="200.0" cy="240.0" rx="152.0" ry="18.0" fill="#000" opacity="0.08"/>
+  <circle cx="200" cy="200" r="70" fill="#f9c74f"/><rect x="0" y="200" width="400" height="100" fill="#4a3324"/><rect x="60" y="150" width="10" height="60" fill="#2b2118"/><rect x="330" y="150" width="10" height="60" fill="#2b2118"/>
+  <text x="200.0" y="282" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.9">Teras sore</text>
+</svg>

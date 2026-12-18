@@ -1,0 +1,320 @@
+/* ==========================================================
+   style.css — Toko Kopi Senja
+   Dipakai oleh: index.html, menu.html, kontak.html, tentang-saya.html
+   Hasil praktik terbimbing pertemuan 4 (CSS dasar)
+   pertemuan 5 (Flexbox dan Grid), dan pertemuan 6 (responsif, mobile-first).
+   Aturan di atas media query adalah tampilan HP; layar lebar diatur di bagian paling bawah.
+   ========================================================== */
+
+/* ---------- Langkah 1: aturan awal ---------- */
+
+/* Lebar kotak sudah termasuk padding dan border */
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Langkah 3: palet warna ---------- */
+
+/* Ganti satu nilai di sini, semua yang memakainya ikut berubah */
+:root {
+  --kopi: #6f4e37;
+  --kopi-tua: #4a3324;
+  --krem: #f5ebe0;
+  --susu: #ead9c8;
+  --teks: #2b2118;
+}
+
+/* ---------- Langkah 1 dan 2: halaman dan huruf ---------- */
+
+body {
+  margin: 0;
+  /* hilangkan jarak bawaan browser 8px di tepi halaman */
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--teks);
+  background: var(--krem);
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--kopi-tua);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.8rem;
+  /* pertemuan 6: sedikit lebih kecil di HP */
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+}
+
+a {
+  color: var(--kopi);
+}
+
+/* Pertemuan 6 langkah 1: gambar tidak boleh lebih lebar dari wadahnya */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Langkah 3: header, nav, main, footer ---------- */
+
+/* Pertemuan 5 langkah 1: header jadi wadah flex.
+   Anaknya ada dua: img (logo) dan nav */
+header {
+  display: flex;
+  flex-direction: column;
+  /* pertemuan 6: di HP logo di atas, nav di bawah */
+  align-items: flex-start;
+  gap: 0.8rem;
+  background: var(--kopi);
+  padding: 1rem;
+}
+
+/* nav juga wadah flex: anaknya kelima link */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  /* pertemuan 6: link boleh turun ke baris berikutnya */
+  gap: 0.5rem 1.2rem;
+  /* jarak baris 0.5rem, jarak kolom 1.2rem */
+}
+
+/* Hanya link di dalam nav, link lain tidak kena */
+nav a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  /* atas-bawah 0, kiri-kanan otomatis: kotak ke tengah */
+  padding: 1rem 1rem 3rem;
+  /* pertemuan 6: tepi lebih tipis di HP */
+}
+
+footer {
+  background: var(--kopi-tua);
+  color: var(--krem);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Pertemuan 10: link "Dibuat oleh" di footer, terang di atas latar gelap */
+footer a {
+  color: var(--krem);
+  font-weight: bold;
+}
+
+/* ---------- Langkah 4: tombol dan form ---------- */
+
+/* Dipakai link "Lihat menu lengkap" dan tombol Kirim */
+.tombol {
+  display: inline-block;
+  background: var(--kopi);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+label {
+  font-weight: 600;
+}
+
+/* Kotak isian dijadikan "kardus": satu baris penuh */
+.isian {
+  display: block;
+  width: 100%;
+  margin: 0.3rem 0 1rem;
+  padding: 0.6rem;
+  border: 1px solid var(--kopi);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+fieldset {
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem 1rem;
+  border: 1px solid var(--susu);
+  border-radius: 6px;
+}
+
+/* ---------- Langkah 5: tabel menu ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  /* garis sel menyatu, tidak dobel */
+  background: #fff;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.6rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--susu);
+}
+
+th {
+  background: var(--kopi);
+  color: #fff;
+}
+
+/* Baris genap diberi warna, supaya mata mudah mengikuti baris */
+tbody tr:nth-child(even) {
+  background: var(--susu);
+}
+
+/* ==========================================================
+   Pertemuan 5 — Flexbox dan Grid
+   ========================================================== */
+
+/* ---------- Langkah 3: kartu produk dalam grid ---------- */
+
+/* Wadah kartu. Pertemuan 6: di HP 1 kolom; 2 dan 3 kolom diatur media query */
+.daftar-produk {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.kartu {
+  display: flex;
+  /* langkah 4: kartu jadi wadah flex */
+  flex-direction: column;
+  /* anaknya disusun ke bawah */
+  background: #fff;
+  border: 1px solid var(--susu);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+/* Foto selebar kartu, dipotong rapi 4:3 tanpa gepeng */
+.kartu img {
+  display: block;
+  /* width: 100%; */
+  /* height: auto; */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.kartu h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--kopi-tua);
+  margin: 0.8rem 0 0.3rem;
+}
+
+/* ---------- Langkah 4: Flexbox di dalam kartu ---------- */
+
+/* Kategori di kiri, harga di kanan, selalu di dasar kartu */
+.kartu-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  /* dorong ke dasar kartu: semua harga sejajar */
+  margin-bottom: 0;
+}
+
+.kategori {
+  background: var(--susu);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.harga {
+  font-weight: 600;
+  color: var(--kopi-tua);
+}
+
+/* ---------- Langkah 5: galeri foto ---------- */
+
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* pertemuan 6: 2 kolom di HP */
+  gap: 1rem;
+}
+
+.galeri figure {
+  margin: 0;
+  /* figure punya margin bawaan 40px kiri-kanan */
+}
+
+.galeri img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  /* semua foto jadi persegi */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.galeri figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+/* ==========================================================
+   Pertemuan 6 — Responsif (mobile-first)
+   Semua aturan di atas berlaku untuk HP.
+   Media query hanya MENAMBAH aturan untuk layar yang lebih lebar,
+   dan harus ditulis di bawah aturan dasarnya.
+   ========================================================== */
+
+/* Layar 576px ke atas (HP besar mendatar, tablet kecil) */
+@media (min-width: 576px) {
+  .daftar-produk {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Layar 768px ke atas (tablet, laptop) */
+@media (min-width: 768px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+
+  nav {
+    gap: 1.5rem;
+  }
+
+  main {
+    padding: 1rem 2rem 3rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .daftar-produk,
+  .galeri {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

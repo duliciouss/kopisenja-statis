@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#8c6b4f"/>
+  <ellipse cx="200.0" cy="240.0" rx="152.0" ry="18.0" fill="#000" opacity="0.08"/>
+  <rect x="100" y="90" width="24" height="140" rx="3" fill="#e76f51"/><rect x="130" y="100" width="24" height="130" rx="3" fill="#f4a261"/><rect x="160" y="90" width="24" height="140" rx="3" fill="#2a9d8f"/><rect x="190" y="100" width="24" height="130" rx="3" fill="#264653"/><rect x="220" y="90" width="24" height="140" rx="3" fill="#e9c46a"/><rect x="250" y="100" width="24" height="130" rx="3" fill="#f5ebe0"/><rect x="280" y="90" width="24" height="140" rx="3" fill="#a8c686"/>
+  <text x="200.0" y="282" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.9">Pojok baca</text>
+</svg>

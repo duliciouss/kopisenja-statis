@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak — Toko Kopi Senja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <img src="img/logo.svg" alt="Logo Toko Kopi Senja, cangkir kopi cokelat" width="60" height="60">
+    <!-- Pertemuan 5: tanda | dihapus, jarak antarlink diatur gap di CSS -->
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="menu.html">Menu</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="tentang-saya.html">Tentang Pembuat</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Hubungi Kami</h1>
+    <p>Ada pertanyaan atau ingin pesan tempat? Isi formulir di bawah.</p>
+
+    <!-- Pertemuan 4: class="isian" untuk kotak isian, class="tombol" untuk tombol Kirim -->
+    <form>
+      <label for="nama">Nama</label>
+      <input class="isian" type="text" id="nama" name="nama" required>
+
+      <label for="email">Email</label>
+      <input class="isian" type="email" id="email" name="email" required>
+
+      <label for="keperluan">Keperluan</label>
+      <select class="isian" id="keperluan" name="keperluan">
+        <option value="reservasi">Pesan tempat</option>
+        <option value="acara">Pesanan untuk acara</option>
+        <option value="saran">Kritik dan saran</option>
+      </select>
+
+      <fieldset>
+        <legend>Cara dihubungi</legend>
+        <input type="radio" id="wa" name="kontak" value="wa" checked>
+        <label for="wa">WhatsApp</label>
+        <input type="radio" id="mail" name="kontak" value="email">
+        <label for="mail">Email</label>
+      </fieldset>
+
+      <label for="pesan">Pesan</label>
+      <textarea class="isian" id="pesan" name="pesan" rows="4"></textarea>
+      <p>
+        <input type="checkbox" id="promo" name="promo" value="ya">
+        <label for="promo">Kirimi saya info promo</label>
+      </p>
+
+      <button class="tombol" type="submit">Kirim</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Toko Kopi Senja</p>
+  </footer>
+</body>
+
+</html>

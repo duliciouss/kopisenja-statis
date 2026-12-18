@@ -1,0 +1,84 @@
+/* ==========================================================
+   Pertemuan 7–8 — Sedikit CSS tambahan untuk halaman admin Bootstrap
+   Prinsip: Bootstrap TIDAK diubah. Kita hanya menambah class sendiri
+   atau mengganti variabel CSS milik Bootstrap (--bs-...).
+   ========================================================== */
+
+:root {
+  --kopi: #6f4e37;
+  --kopi-gelap: #4a3324;
+  --krem: #f5efe6;
+}
+
+/* Warna latar kopi, dipakai di navbar: class="navbar bg-kopi" */
+.bg-kopi {
+  background-color: var(--kopi);
+}
+
+/* Tombol warna kopi.
+   Bootstrap 5.3 membangun setiap .btn dari variabel --bs-btn-*.
+   Kita cukup mengisi variabelnya, cara kerjanya sama dengan btn-primary. */
+.btn-kopi {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--kopi);
+  --bs-btn-border-color: var(--kopi);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--kopi-gelap);
+  --bs-btn-hover-border-color: var(--kopi-gelap);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--kopi-gelap);
+  --bs-btn-active-border-color: var(--kopi-gelap);
+  --bs-btn-focus-shadow-rgb: 111, 78, 55;
+}
+
+/* Menu samping (dan tab .nav-kopi pertemuan 8): link aktif berwarna kopi, bukan biru */
+.menu-samping,
+.nav-kopi {
+  --bs-nav-link-color: var(--kopi-gelap);
+  --bs-nav-link-hover-color: var(--kopi);
+  --bs-nav-pills-link-active-bg: var(--kopi);
+}
+
+/* Bank aktivitas "mode gelap": warna yang kita kunci sendiri tidak ikut berubah,
+   jadi diberi nilai khusus saat <html data-bs-theme="dark"> */
+[data-bs-theme="dark"] .menu-samping,
+[data-bs-theme="dark"] .nav-kopi {
+  --bs-nav-link-color: #e9d8c8;
+  --bs-nav-link-hover-color: #fff;
+}
+
+/* Saklar (form-switch) dan kotak centang yang aktif ikut berwarna kopi */
+.form-check-input:checked {
+  background-color: var(--kopi);
+  border-color: var(--kopi);
+}
+
+/* Kolom menu samping setinggi layar, hanya di laptop (lg ke atas) */
+@media (min-width: 992px) {
+  .kolom-samping {
+    min-height: calc(100vh - 56px);
+  }
+}
+
+/* ---------- Pertemuan 8 ---------- */
+
+/* Pagination berwarna kopi: isi variabel --bs-pagination-*, sama seperti .btn-kopi */
+.pagination-kopi {
+  --bs-pagination-color: var(--kopi);
+  --bs-pagination-hover-color: var(--kopi-gelap);
+  --bs-pagination-active-bg: var(--kopi);
+  --bs-pagination-active-border-color: var(--kopi);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(111, 78, 55, 0.25);
+}
+
+/* Halaman login: latar krem lembut di belakang kartu */
+.bg-krem {
+  background-color: var(--krem);
+}
+
+/* Kotak isian yang sedang diketik: garis fokus kopi, bukan biru */
+.form-control:focus,
+.form-select:focus {
+  border-color: #b08d74;
+  box-shadow: 0 0 0 0.25rem rgba(111, 78, 55, 0.2);
+}

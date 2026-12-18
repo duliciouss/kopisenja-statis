@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor Admin — Toko Kopi Senja</title>
+  <!-- Pertemuan 7: halaman admin dengan Bootstrap 5.3.3.
+       Urutan wajib: CSS Bootstrap dulu, baru CSS buatan sendiri (yang belakangan menang). -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons: ikon berupa huruf, dipakai dengan <i class="bi bi-nama-ikon"></i> -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="bg-body-tertiary">
+
+  <!-- ============ Langkah 1: navbar admin ============ -->
+  <nav class="navbar navbar-dark bg-kopi sticky-top">
+    <div class="container-fluid">
+      <!-- Tombol ☰ hanya muncul di bawah lg: d-lg-none.
+           Yang dibuka adalah offcanvas #menuSamping, bukan collapse seperti pertemuan 6 -->
+      <button class="btn btn-outline-light d-lg-none" type="button" data-bs-toggle="offcanvas"
+        data-bs-target="#menuSamping" aria-controls="menuSamping" aria-label="Buka menu admin">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center gap-2 me-auto ms-2 ms-lg-0" href="admin.html">
+        <img src="img/logo.svg" alt="" width="32" height="32">
+        Admin Kopi Senja
+      </a>
+
+      <!-- Pertemuan 9: tombol mode gelap. id dipakai JavaScript untuk menemukan tombol ini -->
+      <button class="btn btn-sm btn-outline-light me-2" type="button" id="tombol-tema" aria-label="Ganti mode gelap">
+        <i class="bi bi-moon-stars"></i>
+      </button>
+
+      <!-- Dropdown akun: butuh bootstrap.bundle (berisi Popper) -->
+      <div class="dropdown">
+        <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false">
+          <i class="bi bi-person-circle"></i> <span class="d-none d-sm-inline">Kandi</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#">Profil</a></li>
+          <li><a class="dropdown-item" href="index.html">Lihat website toko</a></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li><a class="dropdown-item text-danger" href="login.html">Keluar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- ============ Langkah 1: menu samping ============
+           offcanvas-lg: di bawah 992px menjadi laci yang meluncur dari kiri,
+           mulai 992px tampil diam sebagai kolom biasa. -->
+      <aside class="col-lg-2 kolom-samping border-end bg-body p-0">
+        <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="menuSamping" aria-labelledby="judulMenuSamping">
+          <div class="offcanvas-header border-bottom">
+            <h2 class="offcanvas-title h5" id="judulMenuSamping">Menu admin</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menuSamping"
+              aria-label="Tutup"></button>
+          </div>
+          <div class="offcanvas-body p-3">
+            <nav class="nav nav-pills flex-column gap-1 w-100 menu-samping">
+              <a class="nav-link active" aria-current="page" href="admin.html"><i
+                  class="bi bi-speedometer2 me-2"></i>Dasbor</a>
+              <a class="nav-link" href="admin.html#produk"><i class="bi bi-cup-hot me-2"></i>Produk</a>
+              <a class="nav-link" href="admin-pesanan.html"><i class="bi bi-receipt me-2"></i>Pesanan</a>
+              <a class="nav-link" href="admin-kasir.html"><i class="bi bi-calculator me-2"></i>Kasir</a>
+              <a class="nav-link" href="admin-pesan.html"><i class="bi bi-envelope me-2"></i>Pesan masuk</a>
+              <a class="nav-link" href="index.html"><i class="bi bi-box-arrow-up-right me-2"></i>Website toko</a>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+      <main class="col-lg-10 px-3 px-lg-4 py-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <h1 class="h3 mb-0">Dasbor</h1>
+          <span class="text-body-secondary small">Rabu, 2 Desember 2026</span>
+        </div>
+
+        <!-- ============ Langkah 2: kartu statistik ============
+             row-cols-*: jumlah kolom diatur di row, jadi setiap anak cukup class="col".
+             1 kolom di HP, 2 mulai sm (576px), 4 mulai xl (1200px). -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="fs-2 text-primary"><i class="bi bi-cup-hot"></i></div>
+                <div>
+                  <p class="text-body-secondary small mb-1">Produk</p>
+                  <p class="fs-4 fw-bold mb-0">5</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="fs-2 text-success"><i class="bi bi-receipt"></i></div>
+                <div>
+                  <p class="text-body-secondary small mb-1">Pesanan hari ini</p>
+                  <p class="fs-4 fw-bold mb-0">23</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="fs-2 text-warning"><i class="bi bi-cash-coin"></i></div>
+                <div>
+                  <p class="text-body-secondary small mb-1">Pendapatan hari ini</p>
+                  <p class="fs-4 fw-bold mb-0">Rp412.000</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="fs-2 text-danger"><i class="bi bi-envelope"></i></div>
+                <div>
+                  <p class="text-body-secondary small mb-1">Pesan belum dibaca</p>
+                  <p class="fs-4 fw-bold mb-0">4</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert yang bisa ditutup: butuh class alert-dismissible + tombol btn-close -->
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <i class="bi bi-check-circle me-1"></i> Produk <strong>Americano</strong> berhasil diperbarui.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+
+        <!-- Dua kolom: tabel (8/12) dan form (4/12) mulai lg; di bawahnya bersusun -->
+        <div class="row g-4">
+
+          <!-- ============ Langkah 3: tabel produk ============ -->
+          <section class="col-lg-8" id="produk">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-body d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">Daftar produk</h2>
+                <span class="badge rounded-pill text-bg-light border">5 produk</span>
+              </div>
+              <!-- table-responsive membungkus tabel: tabel boleh digeser sendiri di HP,
+                   halaman tetap tidak bisa digeser ke samping (ingat pertemuan 6) -->
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th scope="col">Nama</th>
+                      <th scope="col">Kategori</th>
+                      <th scope="col" class="text-end">Harga</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="fw-semibold">Kopi Susu Senja</td>
+                      <td><span class="badge text-bg-secondary">Kopi</span></td>
+                      <td class="text-end">Rp18.000</td>
+                      <td><span class="badge text-bg-success">Tersedia</span></td>
+                      <td class="text-end text-nowrap">
+                        <a href="#form-produk" class="btn btn-sm btn-outline-secondary"
+                          aria-label="Ubah Kopi Susu Senja"><i class="bi bi-pencil"></i></a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                          data-bs-target="#modalHapus" aria-label="Hapus Kopi Susu Senja"><i
+                            class="bi bi-trash"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Americano</td>
+                      <td><span class="badge text-bg-secondary">Kopi</span></td>
+                      <td class="text-end">Rp15.000</td>
+                      <td><span class="badge text-bg-success">Tersedia</span></td>
+                      <td class="text-end text-nowrap">
+                        <a href="#form-produk" class="btn btn-sm btn-outline-secondary" aria-label="Ubah Americano"><i
+                            class="bi bi-pencil"></i></a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                          data-bs-target="#modalHapus" aria-label="Hapus Americano"><i class="bi bi-trash"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Matcha Latte</td>
+                      <td><span class="badge text-bg-info">Non-Kopi</span></td>
+                      <td class="text-end">Rp22.000</td>
+                      <td><span class="badge text-bg-danger">Habis</span></td>
+                      <td class="text-end text-nowrap">
+                        <a href="#form-produk" class="btn btn-sm btn-outline-secondary"
+                          aria-label="Ubah Matcha Latte"><i class="bi bi-pencil"></i></a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                          data-bs-target="#modalHapus" aria-label="Hapus Matcha Latte"><i
+                            class="bi bi-trash"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Roti Bakar Cokelat</td>
+                      <td><span class="badge text-bg-warning">Makanan</span></td>
+                      <td class="text-end">Rp16.000</td>
+                      <td><span class="badge text-bg-success">Tersedia</span></td>
+                      <td class="text-end text-nowrap">
+                        <a href="#form-produk" class="btn btn-sm btn-outline-secondary"
+                          aria-label="Ubah Roti Bakar Cokelat"><i class="bi bi-pencil"></i></a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                          data-bs-target="#modalHapus" aria-label="Hapus Roti Bakar Cokelat"><i
+                            class="bi bi-trash"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Kentang Goreng</td>
+                      <td><span class="badge text-bg-warning">Makanan</span></td>
+                      <td class="text-end">Rp14.000</td>
+                      <td><span class="badge text-bg-success">Tersedia</span></td>
+                      <td class="text-end text-nowrap">
+                        <a href="#form-produk" class="btn btn-sm btn-outline-secondary"
+                          aria-label="Ubah Kentang Goreng"><i class="bi bi-pencil"></i></a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                          data-bs-target="#modalHapus" aria-label="Hapus Kentang Goreng"><i
+                            class="bi bi-trash"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ Langkah 4: form tambah produk ============ -->
+          <section class="col-lg-4" id="form-produk">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-body">
+                <h2 class="h5 mb-0">Tambah produk</h2>
+              </div>
+              <div class="card-body">
+                <!-- Belum dikirim ke mana pun. Di Tahap 2 form ini diproses PHP dan disimpan ke database. -->
+                <form action="#" method="post">
+                  <div class="mb-3">
+                    <label for="nama" class="form-label">Nama produk</label>
+                    <input type="text" class="form-control" id="nama" name="nama" placeholder="Contoh: Es Kopi Aren"
+                      required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="kategori" class="form-label">Kategori</label>
+                    <select class="form-select" id="kategori" name="kategori" required>
+                      <option value="" selected disabled>Pilih kategori</option>
+                      <option>Kopi</option>
+                      <option>Non-Kopi</option>
+                      <option>Makanan</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="harga" class="form-label">Harga</label>
+                    <!-- input-group: tempelan "Rp" di depan kotak isian -->
+                    <div class="input-group">
+                      <span class="input-group-text">Rp</span>
+                      <input type="number" class="form-control" id="harga" name="harga" min="1000" step="500"
+                        placeholder="18000" required>
+                    </div>
+                    <div class="form-text">Tanpa titik, misalnya 18000.</div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="deskripsi" class="form-label">Deskripsi singkat</label>
+                    <textarea class="form-control" id="deskripsi" name="deskripsi" rows="2"></textarea>
+                  </div>
+                  <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" role="switch" id="tersedia" name="tersedia" checked>
+                    <label class="form-check-label" for="tersedia">Tersedia hari ini</label>
+                  </div>
+                  <div class="d-grid">
+                    <button type="submit" class="btn btn-kopi"><i class="bi bi-plus-lg me-1"></i>Simpan produk</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ Langkah 5: modal konfirmasi hapus ============
+       Diletakkan di luar konten, sebelum script. id harus sama dengan data-bs-target="#modalHapus". -->
+  <div class="modal fade" id="modalHapus" tabindex="-1" aria-labelledby="judulModalHapus" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="judulModalHapus">Hapus produk?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          Produk yang dihapus tidak tampil lagi di menu toko. Tindakan ini tidak bisa dibatalkan.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Ya, hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <!-- Pertemuan 9: script kita sendiri, SESUDAH Bootstrap dan di akhir body,
+       supaya semua elemen di atas sudah ada saat script mencarinya -->
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

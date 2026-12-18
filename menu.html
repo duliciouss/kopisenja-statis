@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Toko Kopi Senja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <img src="img/logo.svg" alt="Logo Toko Kopi Senja, cangkir kopi cokelat" width="60" height="60">
+    <!-- Pertemuan 5: tanda | dihapus, jarak antarlink diatur gap di CSS -->
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="menu.html">Menu</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="tentang-saya.html">Tentang Pembuat</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Menu Toko Kopi Senja</h1>
+
+    <p>Lompat ke: <a href="#daftar-menu">Daftar Menu</a> · <a href="#resep">Resep</a> · <a href="#kamus">Kamus Kopi</a>
+    </p>
+
+    <!-- Pertemuan 5: tabel diganti kartu produk.
+         Wadah .daftar-produk memakai Grid, setiap .kartu memakai Flexbox (kolom) -->
+    <section>
+      <h2 id="daftar-menu">Daftar Menu</h2>
+      <div class="daftar-produk">
+        <article class="kartu">
+          <img src="img/kopi-susu.jpg" alt="Segelas kopi susu dengan es di atas meja kayu" width="400" height="300">
+          <h3>Kopi Susu Senja</h3>
+          <p>Espresso, susu segar, dan gula aren.</p>
+          <p class="kartu-info">
+            <span class="kategori">Kopi</span>
+            <span class="harga">Rp18.000</span>
+          </p>
+        </article>
+
+        <article class="kartu">
+          <img src="img/americano.svg" alt="Secangkir americano hitam" width="900" height="300">
+          <h3>Americano</h3>
+          <p>Espresso dan air panas, tanpa gula.</p>
+          <p class="kartu-info">
+            <span class="kategori">Kopi</span>
+            <span class="harga">Rp15.000</span>
+          </p>
+        </article>
+
+        <article class="kartu">
+          <img src="img/matcha-latte.svg" alt="Segelas matcha latte hijau dengan busa susu" width="400" height="300">
+          <h3>Matcha Latte</h3>
+          <p>Bubuk teh hijau Jepang dan susu segar.</p>
+          <p class="kartu-info">
+            <span class="kategori">Non-Kopi</span>
+            <span class="harga">Rp22.000</span>
+          </p>
+        </article>
+
+        <article class="kartu">
+          <img src="img/roti-bakar.svg" alt="Roti bakar dengan selai cokelat" width="400" height="300">
+          <h3>Roti Bakar Cokelat</h3>
+          <p>Roti tebal, mentega, dan selai cokelat.</p>
+          <p class="kartu-info">
+            <span class="kategori">Makanan</span>
+            <span class="harga">Rp16.000</span>
+          </p>
+        </article>
+
+        <article class="kartu">
+          <img src="img/kentang-goreng.svg" alt="Kentang goreng dalam wadah merah" width="400" height="300">
+          <h3>Kentang Goreng</h3>
+          <p>Renyah, dengan saus sambal dan mayones.</p>
+          <p class="kartu-info">
+            <span class="kategori">Makanan</span>
+            <span class="harga">Rp14.000</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="resep">Cara Membuat Kopi Susu Senja</h2>
+      <ol>
+        <li>Seduh 1 shot espresso (18 gram kopi).</li>
+        <li>Larutkan 20 ml gula aren cair di gelas.</li>
+        <li>Isi gelas dengan es batu.</li>
+        <li>Tuang 150 ml susu segar.</li>
+        <li>Tuang espresso perlahan di atasnya, lalu sajikan.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="kamus">Kamus Kopi</h2>
+      <dl>
+        <dt>Espresso</dt>
+        <dd>Kopi pekat hasil seduhan air panas bertekanan tinggi.</dd>
+        <dt>Latte</dt>
+        <dd>Espresso dicampur banyak susu dengan sedikit busa.</dd>
+        <dt>Gula aren</dt>
+        <dd>Gula dari nira pohon aren, rasanya lebih karamel daripada gula pasir.</dd>
+      </dl>
+    </section>
+
+    <p><a href="#">Kembali ke atas ↑</a></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Toko Kopi Senja</p>
+  </footer>
+</body>
+
+</html>

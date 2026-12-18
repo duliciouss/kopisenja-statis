@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#8a5a3b"/>
+  <ellipse cx="200.0" cy="240.0" rx="152.0" ry="18.0" fill="#000" opacity="0.08"/>
+  <rect x="120" y="95" width="160" height="110" rx="26" fill="#e3b778"/><rect x="135" y="110" width="130" height="80" rx="16" fill="#f3d9a4"/><path d="M140 150 q30 -20 60 0 t60 0" stroke="#5a2e1a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <text x="200.0" y="282" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.9">Roti Bakar Cokelat</text>
+</svg>

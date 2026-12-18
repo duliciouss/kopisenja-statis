@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#4a3324"/>
+  <ellipse cx="200.0" cy="240.0" rx="152.0" ry="18.0" fill="#000" opacity="0.08"/>
+  <path d="M139.5 115.0 h121.00000000000001 l-13.200000000000001 132.0 h-94.60000000000001 z" fill="#f5ebe0"/><rect x="139.5" y="115.0" width="121.00000000000001" height="24.200000000000003" fill="#c8a27c"/><rect x="130.7" y="104.0" width="138.60000000000002" height="13.200000000000001" rx="6.6000000000000005" fill="#ffffff" opacity="0.85"/><path d="M170 80 q10 -20 0 -40 M200 80 q10 -20 0 -40 M230 80 q10 -20 0 -40" stroke="#ead9c8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="200.0" y="282" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.9">Barista menyeduh</text>
+</svg>

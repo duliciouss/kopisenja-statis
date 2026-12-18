@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#6f4e37"/>
+  <ellipse cx="200.0" cy="240.0" rx="152.0" ry="18.0" fill="#000" opacity="0.08"/>
+  <rect x="90" y="70" width="220" height="150" rx="8" fill="#cfe3ef"/><path d="M200 70 v150 M90 145 h220" stroke="#6f4e37" stroke-width="8"/><rect x="120" y="250" width="160" height="14" rx="7" fill="#4a3324"/>
+  <text x="200.0" y="282" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.9">Meja dekat jendela</text>
+</svg>
